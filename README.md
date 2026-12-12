@@ -17,7 +17,11 @@ import { KanmonButton, KanmonModal, KanmonStatCard } from "@kanmon-hq/kanmon-ui"
 ## Components
 
 - `KanmonButton`: consistent button variants and sizes.
+- `KanmonInput`: shared text, password, number, and search input styling.
+- `KanmonTabs`: accessible shared tab navigation.
+- `KanmonAlert`: shared success, error, warning, and information notices.
 - `KanmonModal`: accessible modal surface with header, body, and footer slots.
+- `KanmonPanel`: common bordered surface for forms and data tables.
 - `KanmonStatCard`: shared dashboard metric card with accent colors and slots.
 
 ## Development
