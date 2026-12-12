@@ -1,0 +1,38 @@
+# @kanmon-hq/kanmon-ui
+
+Shared Vue 3 UI components for the Kura, Portico, and Tollgate interfaces.
+
+Import the shared stylesheet once in the custom element's Shadow DOM stylesheet:
+
+```css
+@import "@kanmon-hq/kanmon-ui/style.css";
+```
+
+Then import the components in Vue:
+
+```ts
+import { KanmonButton, KanmonModal, KanmonStatCard } from "@kanmon-hq/kanmon-ui";
+```
+
+## Components
+
+- `KanmonButton`: consistent button variants and sizes.
+- `KanmonModal`: accessible modal surface with header, body, and footer slots.
+- `KanmonStatCard`: shared dashboard metric card with accent colors and slots.
+
+## Development
+
+```bash
+npm install
+npm run build
+```
+
+The release workflow publishes the package to GitHub Packages and npmjs. To install from GitHub Packages, configure the `@kanmon-hq` scope in `.npmrc`:
+
+```ini
+@kanmon-hq:registry=https://npm.pkg.github.com
+```
+
+```bash
+npm install @kanmon-hq/kanmon-ui
+```
