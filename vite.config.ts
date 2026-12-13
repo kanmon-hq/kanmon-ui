@@ -7,7 +7,8 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      insertTypesEntry: true
+      insertTypesEntry: true,
+      exclude: ['src/**/*.stories.ts']
     })
   ],
   build: {
