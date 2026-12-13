@@ -55,8 +55,14 @@ jobs:
 
       - name: Publish to GitHub Packages
         run: |
+          PACKAGE_NAME="$(node -p "require('./package.json').name")"
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
           echo "//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}" > ~/.npmrc
-          npm publish --registry https://npm.pkg.github.com
+          if npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "${PACKAGE_NAME}@${PACKAGE_VERSION} is already published to GitHub Packages; skipping."
+          else
+            npm publish --registry https://npm.pkg.github.com
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -64,12 +70,18 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-            npm publish --registry https://registry.npmjs.org --access public --provenance
+          PACKAGE_NAME="$(node -p "require('./package.json').name")"
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          if npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" --registry https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "${PACKAGE_NAME}@${PACKAGE_VERSION} is already published to npmjs.com; skipping."
           else
-            rm -f ~/.npmrc
-            npm publish --registry https://registry.npmjs.org --access public --provenance
+            if [ -n "$NPM_TOKEN" ]; then
+              echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+              npm publish --registry https://registry.npmjs.org --access public --provenance
+            else
+              rm -f ~/.npmrc
+              npm publish --registry https://registry.npmjs.org --access public --provenance
+            fi
           fi
 
       - name: Create GitHub Release
