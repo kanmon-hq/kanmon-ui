@@ -71,3 +71,19 @@ jobs:
             rm -f ~/.npmrc
             npm publish --registry https://registry.npmjs.org --access public --provenance
           fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          RELEASE_TAG="${GITHUB_REF_NAME}"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_VERSION" ]; then
+            RELEASE_TAG="v${INPUT_VERSION#v}"
+          fi
+
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --generate-notes --title "$RELEASE_TAG" --target "$GITHUB_SHA"
+          else
+            echo "Release $RELEASE_TAG already exists, skipping release creation."
+          fi
