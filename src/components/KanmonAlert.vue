@@ -4,11 +4,13 @@ export type KanmonAlertVariant = 'success' | 'error' | 'warning' | 'info'
 export interface KanmonAlertProps {
   variant?: KanmonAlertVariant
   dismissible?: boolean
+  title?: string
 }
 
 withDefaults(defineProps<KanmonAlertProps>(), {
   variant: 'info',
-  dismissible: false
+  dismissible: false,
+  title: ''
 })
 
 defineEmits<{
@@ -27,6 +29,7 @@ defineEmits<{
       <slot name="icon" />
     </span>
     <div class="kanmon-alert__content">
+      <div v-if="title" class="kanmon-alert__title">{{ title }}</div>
       <slot />
     </div>
     <div v-if="$slots.action" class="kanmon-alert__action">
@@ -63,6 +66,11 @@ defineEmits<{
 .kanmon-alert__content {
   min-width: 0;
   flex: 1;
+}
+
+.kanmon-alert__title {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
 }
 
 .kanmon-alert__action {

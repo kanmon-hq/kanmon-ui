@@ -9,7 +9,7 @@ withDefaults(defineProps<KanmonInputProps>(), {
   type: 'text'
 })
 
-const model = defineModel<string | number>({ required: true })
+const model = defineModel<string | number | null | undefined>({ required: true })
 </script>
 
 <template>

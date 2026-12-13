@@ -7,13 +7,15 @@ export interface KanmonButtonProps {
   size?: KanmonButtonSize
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
+  block?: boolean
 }
 
 withDefaults(defineProps<KanmonButtonProps>(), {
   variant: 'secondary',
   size: 'medium',
   type: 'button',
-  disabled: false
+  disabled: false,
+  block: false
 })
 </script>
 
@@ -22,7 +24,7 @@ withDefaults(defineProps<KanmonButtonProps>(), {
     :type="type"
     :disabled="disabled"
     class="kanmon-button"
-    :class="[`kanmon-button--${variant}`, `kanmon-button--${size}`]"
+    :class="[`kanmon-button--${variant}`, `kanmon-button--${size}`, { 'kanmon-button--block': block }]"
   >
     <slot />
   </button>
@@ -99,5 +101,9 @@ withDefaults(defineProps<KanmonButtonProps>(), {
 
 .kanmon-button--danger:hover:not(:disabled) {
   background: #e11d48;
+}
+
+.kanmon-button--block {
+  width: 100%;
 }
 </style>

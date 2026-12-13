@@ -1,6 +1,6 @@
 {
   "name": "@kanmon-hq/kanmon-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared Vue UI components for Kanmon products",
   "type": "module",
   "main": "./dist/kanmon-ui.umd.cjs",
@@ -16,6 +16,10 @@
     "./style.css": {
       "types": "./dist/kanmon-ui.css",
       "import": "./dist/kanmon-ui.css"
+    },
+    "./vite": {
+      "types": "./vite-preset.d.ts",
+      "import": "./vite-preset.mjs"
     }
   },
   "repository": {
@@ -27,6 +31,8 @@
   },
   "files": [
     "dist",
+    "vite-preset.mjs",
+    "vite-preset.d.ts",
     "README.md",
     "LICENSE"
   ],
